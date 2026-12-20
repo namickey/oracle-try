@@ -10,6 +10,13 @@ CREATE TABLE ITEM (
     "PRICE" NUMBER,
     CONSTRAINT "ITEM_PK" PRIMARY KEY ( "ID" )
 );
+CREATE TABLE ITEM2 (
+    "ID"   NUMBER NOT NULL,
+    "KBN" CHAR(1),
+    "NAME" VARCHAR2(10),
+    "PRICE" DATE,
+    CONSTRAINT "ITEM2_PK" PRIMARY KEY ( "ID" )
+);
 ```
 
 ```
@@ -39,6 +46,7 @@ python display-file.py
 docker exec -it oracledb bash
 
 sqlldr userid=APP/APP@//localhost/FREEPDB1 control=data-import.ctl log=data-import.log
+sqlldr userid=APP/APP@//localhost/FREEPDB1 control=comp3-import.ctl log=data-import.log
 
 sqlplus APP/APP@//localhost/FREEPDB1
 select * from item;
